@@ -392,7 +392,11 @@ export function draw(frame) {
   if (ended) {
     const flights = trips.filter(x => x.mode === 'air').length, n = (v, one, many = one + 's') => `${v} ${v === 1 ? one : many}`;
     text(opts.title, W / 2, 428, 34, 500);
-    text(`${n(total.countries, 'country', 'countries')} · ${n(flights, 'flight')}`, W / 2, H - 190, 46, 700);
+    text(`${n(total.countries, 'country', 'countries')} · ${n(flights, 'flight')}`, W / 2, H - 250, 46, 700);
+    text('Made with Travel Reel by @anunjay.web', W / 2, H - 160, 40, 700);
+    text('ianunjay.github.io/travel-reel', W / 2, H - 108, 32, 500);
+  } else {
+    text('anunjay.web', W / 2, H - 70, 30, 600, 'rgba(255,255,255,.9)');
   }
   text('EOxCloudless (modified Copernicus Sentinel data 2020) · NASA Blue Marble · Natural Earth', W / 2, H - 28, 20, 500, 'rgba(255,255,255,.75)');
 }
