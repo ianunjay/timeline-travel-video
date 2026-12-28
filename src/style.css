@@ -11,7 +11,7 @@ a { color: var(--text); text-underline-offset: 3px; text-decoration-color: var(-
 .bar, .studio, .info { max-width: 1040px; margin: 0 auto; padding-inline: 20px; }
 .bar { display: flex; justify-content: space-between; align-items: center; padding-block: 18px; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 8px; font: 600 19px var(--serif); }
-.brand svg { width: 26px; fill: #fff; }
+.brand svg { width: 26px; fill: var(--text); }
 .brand path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
 nav { display: flex; gap: 20px; font-size: 14px; }
 nav a { text-decoration: none; color: var(--muted); }

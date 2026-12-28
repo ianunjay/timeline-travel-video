@@ -6,6 +6,18 @@ Turn your Google Maps Timeline into a vertical travel video for Reels, Shorts an
 
 It runs in your browser. Your Timeline file is read on your device and is never uploaded.
 
+<p align="center">
+  <img src="docs/demo.gif" width="240" alt="Sample video: a made-up trip from London to Singapore drawn on a satellite map">
+</p>
+
+<p align="center"><em>The sample video, made from an invented trip.</em></p>
+
+## Screenshots
+
+| Computer | Phone |
+| :---: | :---: |
+| <img src="docs/site-desktop.png" width="600" alt="The site on a computer"> | <img src="docs/site-mobile.png" width="200" alt="The site on a phone-sized screen"> |
+
 ## How to use it
 
 1. Export your Timeline file (below).
