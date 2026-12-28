@@ -170,7 +170,7 @@ $('export').onclick = () => run(async () => {
       if (f % 30 === 0) status(`Creating your video… ${Math.round(f / frames * 100)}%. Keep this page open.`);
     }
     await output.finalize();
-    const file = new File([output.target.buffer], 'travel-reel.mp4', { type: 'video/mp4' });
+    const file = new File([output.target.buffer], 'timeline-travel-video.mp4', { type: 'video/mp4' });
     URL.revokeObjectURL($('save').href);
     $('save').href = URL.createObjectURL(file);
     $('save').download = file.name;

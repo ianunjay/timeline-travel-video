@@ -1,8 +1,8 @@
-# Travel Reel
+# Timeline Travel Video
 
 Turn your Google Maps Timeline into a vertical travel video for Reels, Shorts and Stories.
 
-**Use it here: https://ianunjay.github.io/travel-reel/**
+**Use it here: https://ianunjay.github.io/timeline-travel-video/**
 
 It runs in your browser. Your Timeline file is read on your device and is never uploaded.
 
