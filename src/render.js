@@ -163,12 +163,12 @@ export function setup(canvas, raw, placeList, options) {
     }
   }
   places = places.filter(p => p.at < Infinity).sort((a, b) => b.pop - a.pop);
-  // countries: only where each journey starts and ends, by the single nearest city
-  // (every labelled place would count neighbours just across a border)
+  // countries: only where each journey starts and ends, taken from the biggest city
+  // within 50 km (the nearest town may sit across a border), else the nearest city
   total.countries = new Set(trips.flatMap(t => [t.path[0], t.path.at(-1)]).map(q => {
-    let best, d = 150;
-    for (const p of places) { const k = Timeline.km(q, p.ll); if (k < d) { d = k; best = p.country; } }
-    return best;
+    const close = places.map(p => [Timeline.km(q, p.ll), p]).filter(([d]) => d < 150);
+    const big = close.filter(([d]) => d < 50).sort((x, y) => y[1].pop - x[1].pop)[0];
+    return (big || close.sort((x, y) => x[0] - y[0])[0])?.[1].country;
   }).filter(Boolean)).size;
   // header city: the biggest labelled place near where each trip ends
   for (const t of trips) t.city = places.find(p => Timeline.km(p.ll, t.path.at(-1)) < 30)?.name;
