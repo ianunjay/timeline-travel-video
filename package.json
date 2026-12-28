@@ -1,0 +1,10 @@
+{
+  "name": "travel-reel",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "dependencies": {
+    "mediabunny": "^1.66.8",
+    "puppeteer-core": "^26.3.0"
+  },
+  "private": true
+}

@@ -1,0 +1,32 @@
+// node test.mjs <Timeline.json> <out.mp4> [from] [to] [seconds]
+import puppeteer from 'puppeteer-core';
+import { writeFile } from 'node:fs/promises';
+process.env.PORT = '0';
+const { server } = await import('./serve.mjs');
+const [file, out, from, to, seconds = '15'] = process.argv.slice(2);
+const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', protocolTimeout: 900000 });
+const page = await browser.newPage();
+page.on('pageerror', e => console.log('PAGE ERROR', e.message));
+page.on('console', m => m.type() === 'error' && console.log('console', m.text()));
+await page.goto(process.env.SITE || `http://127.0.0.1:${server.address().port}/`);
+await (await page.$('#file')).uploadFile(file);
+await page.waitForSelector('#options:not([hidden])');
+await page.evaluate((a, b, s) => { if (a) from.value = a; if (b) to.value = b; document.getElementById('seconds').value = s; }, from, to, seconds);
+await page.evaluate(v => { document.getElementById('speed').value = v; }, process.env.SPEED || '1');
+if (process.env.PHONE) await page.setUserAgent('Mozilla/5.0 (Linux; Android 15) Chrome Mobile');
+await page.click('#preview');
+await page.waitForFunction(() => !document.getElementById('export').disabled || /No |could not|cannot/.test(document.getElementById('status').textContent), { timeout: 600000 });
+console.log(await page.$eval('#status', e => e.textContent));
+await page.click('#export');
+const t0 = Date.now(), log = setInterval(async () => console.log(`${Math.round((Date.now() - t0) / 1000)}s`, await page.$eval('#status', e => e.textContent)), 15000);
+await page.waitForFunction(() => /ready|cannot|rror/.test(document.getElementById('status').textContent), { timeout: 800000 });
+clearInterval(log);
+console.log(`export took ${Math.round((Date.now() - t0) / 1000)}s`);
+console.log(await page.$eval('#status', e => e.textContent));
+const b64 = await page.evaluate(async () => {
+  const blob = await (await fetch(document.querySelector('a.save').href)).blob();
+  return new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result.split(',')[1]); fr.readAsDataURL(blob); });
+});
+await writeFile(out, Buffer.from(b64, 'base64'));
+await browser.close();
+server.close();

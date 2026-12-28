@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Reel: your Google Maps Timeline as a video</title>
+<meta name="description" content="Turn your Google Maps Timeline export into a vertical travel video, in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+<style>
+  body { margin: 0; background: #0a0f17; color: #e8edf4; font: 16px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 420px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  p { color: #9aa7b8; font-size: 14px; }
+  label { display: block; margin: 12px 0 4px; font-size: 14px; }
+  input, select, button { font: inherit; color: inherit; background: #151d29; border: 1px solid #2a3647; border-radius: 10px; padding: 10px; box-sizing: border-box; width: 100%; color-scheme: dark; }
+  input[type=checkbox] { width: auto; }
+  button { background: #2f7bff; border: 0; font-weight: 700; margin-top: 14px; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  canvas, video { display: block; width: 100%; aspect-ratio: 9/16; background: #000; border-radius: 16px; margin-top: 16px; }
+  a.save { display: block; text-align: center; margin-top: 12px; color: #7fb0ff; }
+  [hidden] { display: none !important; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  details { border: 1px solid #2a3647; border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+  summary { cursor: pointer; font-weight: 600; }
+  li { margin: 6px 0; color: #c3ceda; font-size: 14px; }
+  ol, ul { padding-left: 20px; margin: 8px 0; }
+  a { color: #7fb0ff; }
+  footer { margin-top: 32px; font-size: 12px; color: #7d8a9b; }
+  input, select { font-size: 16px; min-width: 0; }
+</style>
+<main>
+  <h1>Travel Reel</h1>
+  <p>Turn your Google Maps Timeline into a vertical travel video for Reels, Shorts and Stories. Your file is read on your device and is never uploaded.</p>
+  <label for="file">Timeline.json (iPhone or Android)</label>
+  <input id="file" type="file" accept=".json,application/json">
+  <div id="options" hidden>
+    <div class="row">
+      <div><label for="from">From</label><input id="from" type="date"></div>
+      <div><label for="to">To</label><input id="to" type="date"></div>
+    </div>
+    <div class="row">
+      <div><label for="seconds">Length</label><select id="seconds"><option value="15">15 s</option><option value="33" selected>33 s</option><option value="60">60 s</option></select></div>
+      <div><label for="speed">Speed</label><select id="speed"><option value="0.75">0.75×</option><option value="1" selected>1× (normal)</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+    </div>
+    <label for="title">Title</label><input id="title" value="My Travel Timeline" maxlength="40">
+    <label><input id="icons" type="checkbox" checked> Show plane and car icons</label>
+    <button id="preview">Preview</button>
+    <button id="export" disabled>Create MP4</button>
+  </div>
+  <p id="status" role="status"></p>
+  <canvas width="1080" height="1920" hidden></canvas>
+  <a class="save" hidden>Download video</a>
+  <button id="share" hidden>Share or save to Photos</button>
+
+  <h2>Get your Timeline file</h2>
+  <details>
+    <summary>iPhone</summary>
+    <ol>
+      <li>Open <b>Google Maps</b> and tap your profile photo.</li>
+      <li>Tap <b>Settings</b>, then <b>Personal content</b> (or <b>Location &amp; privacy</b>).</li>
+      <li>Tap <b>Export Timeline data</b> and save it to <b>Files</b>.</li>
+      <li>Come back here and choose that file.</li>
+    </ol>
+  </details>
+  <details>
+    <summary>Android</summary>
+    <ol>
+      <li>Open your phone's <b>Settings</b> (not the Maps app).</li>
+      <li>Tap <b>Location</b>, then <b>Location services</b>, then <b>Timeline</b>.</li>
+      <li>Tap <b>Export Timeline data</b> and save the file.</li>
+      <li>Come back here and choose that file.</li>
+    </ol>
+  </details>
+  <p>Menu names vary between phones and app versions. See <a href="https://support.google.com/maps/answer/6258979" target="_blank" rel="noopener">Google's Timeline help</a>. If Timeline is turned off, there is nothing to export.</p>
+
+  <h2>What works</h2>
+  <ul>
+    <li>Recent Timeline exports from iPhone or Android. Older Google Takeout files such as <code>Records.json</code> do not work.</li>
+    <li>An up-to-date Chrome, or Safari 16.4 or later. Older browsers may not be able to create the video.</li>
+    <li>On a phone, keep this page open and the screen on until the video is ready. A computer is faster. If it fails on a phone, pick a shorter date range or length.</li>
+    <li>Walks and journeys under 5 km are left out.</li>
+  </ul>
+
+  <h2>Privacy</h2>
+  <ul>
+    <li>Your Timeline file stays in this browser tab. There are no uploads, accounts, cookies or analytics.</li>
+    <li>Map pictures are downloaded from EOX. EOX sees your IP address and which map areas are requested, which shows roughly where you have been.</li>
+    <li>The site's host (such as GitHub Pages) may log visits, including IP addresses.</li>
+    <li><b>Check your video before posting it.</b> It can show where you live, work or stay. Never send your Timeline file to anyone.</li>
+  </ul>
+
+  <h2>Disclaimer</h2>
+  <ul>
+    <li>Routes, distances, cities and travel modes are estimates from your phone's data and can be wrong. Lines may cut across roads. Do not use the video as a record or proof of travel.</li>
+    <li>Free to use for personal, non-commercial videos, because of the satellite imagery licence. Keep the map credit visible.</li>
+    <li>Provided as is, with no warranty. Not affiliated with or endorsed by Google, Instagram or YouTube.</li>
+  </ul>
+
+  <footer>
+    Imagery: <a href="https://cloudless.eox.at">EOxCloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2020),
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. NASA Blue Marble. City names: Natural Earth.
+    Video encoding: <a href="https://mediabunny.dev">Mediabunny</a> (<a href="vendor/mediabunny.LICENSE">MPL-2.0</a>).
+  </footer>
+</main>
+<script src="src/parse.js"></script>
+<script type="module" src="src/app.js"></script>
+</html>
