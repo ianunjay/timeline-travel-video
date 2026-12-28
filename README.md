@@ -9,9 +9,9 @@ It runs in your browser. Your Timeline file is read on your device and is never 
 ## How to use it
 
 1. Export your Timeline file (below).
-2. Open the link and choose the file.
-3. Pick the dates, length, speed and title.
-4. Press **Preview**, then **Create MP4**.
+2. Open the link and choose the file. No file yet? Press **Try the sample trip**.
+3. Pick the year (or custom dates), length, speed and title. The preview plays by itself.
+4. Press **Create MP4**.
 5. Download the video, or share it to your photos, and add music in the app you post with.
 
 ### Export from iPhone

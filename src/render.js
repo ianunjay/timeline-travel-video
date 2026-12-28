@@ -163,7 +163,13 @@ export function setup(canvas, raw, placeList, options) {
     }
   }
   places = places.filter(p => p.at < Infinity).sort((a, b) => b.pop - a.pop);
-  total.countries = new Set(places.map(p => p.country)).size;
+  // countries: only where each journey starts and ends, by the single nearest city
+  // (every labelled place would count neighbours just across a border)
+  total.countries = new Set(trips.flatMap(t => [t.path[0], t.path.at(-1)]).map(q => {
+    let best, d = 150;
+    for (const p of places) { const k = Timeline.km(q, p.ll); if (k < d) { d = k; best = p.country; } }
+    return best;
+  }).filter(Boolean)).size;
   // header city: the biggest labelled place near where each trip ends
   for (const t of trips) t.city = places.find(p => Timeline.km(p.ll, t.path.at(-1)) < 30)?.name;
   return Math.round(opts.seconds / (opts.speed || 1) * FPS);
@@ -195,8 +201,17 @@ const tileURL = (z, x, y) => z <= 6
   ? `https://tiles.maps.eox.at/wmts/1.0.0/bluemarble_3857/default/g/${z}/${y}/${x}.jpg`
   : `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/${z}/${y}/${x}.jpg`;
 
-function tilesFor([cx, cy, w]) {
-  const z = clamp(Math.round(Math.log2(W / (w * TS))), 2, 14), n = 2 ** z, h = w * H / W, out = [];
+// Which zoom level to draw at a moment: coarser while the camera moves fast, since
+// nobody can see the detail and every level means hundreds more downloads.
+function levelAt(time, view) {
+  const next = camera(time + .1);
+  const motion = Math.hypot(next[0] - view[0], next[1] - view[1]) / view[2] + Math.abs(Math.log(next[2] / view[2]));
+  const drop = motion > .35 ? 2 : motion > .08 ? 1 : 0;
+  return clamp(Math.floor(Math.log2(W / (view[2] * TS)) + .25) - drop, 2, 13);
+}
+
+function tilesFor([cx, cy, w], z) {
+  const n = 2 ** z, h = w * H / W, out = [];
   for (let x = Math.floor((cx - w / 2) * n); x <= Math.floor((cx + w / 2) * n); x++)
     for (let y = Math.max(0, Math.floor((cy - h / 2) * n)); y <= Math.min(n - 1, Math.floor((cy + h / 2) * n)); y++)
       out.push([z, x, y]);
@@ -204,38 +219,57 @@ function tilesFor([cx, cy, w]) {
 }
 const key = (z, x, y) => `${z}/${(x % 2 ** z + 2 ** z) % 2 ** z}/${y}`;
 
-export async function preload(frames, onProgress = () => {}) {
+export function tileList(frames) {
   const need = new Set(), speed = opts.speed || 1;
-  for (let f = 0; f < frames; f += 2) for (const t of tilesFor(camera(f / FPS * speed))) {
-    need.add(key(...t));
-    need.add(key(t[0] - 2, t[1] >> 2, t[2] >> 2)); // coarse fallback
+  for (let f = 0; f < frames; f += 3) {
+    const time = f / FPS * speed, view = camera(time);
+    for (const t of tilesFor(view, levelAt(time, view))) need.add(key(...t));
   }
-  const list = [...need].filter(k => !k.startsWith('-'));
-  let i = 0, failed = 0;
-  await Promise.all(Array.from({ length: 8 }, async () => {
-    while (i < list.length) {
-      const k = list[i++], img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.src = tileURL(...k.split('/').map(Number));
-      try { if (!tiles.has(k)) { await img.decode(); tiles.set(k, img); } } catch { failed++; }
-      onProgress(i / list.length);
-    }
+  return [...need].sort((a, b) => parseInt(a) - parseInt(b)); // coarse first
+}
+
+// Loads coarse tiles first so a preview can start early. `rough` resolves when the
+// whole video can be drawn (blurry), `sharp` when every tile is in.
+export function preload(frames, onProgress = () => {}) {
+  const list = tileList(frames);
+  const base = new Set(list.map(k => {
+    const [z, x, y] = k.split('/').map(Number), up = Math.max(0, z - 6);
+    return `${z - up}/${x >> up}/${y >> up}`;
   }));
-  return { tiles: list.length, failed };
+  const queue = [...base, ...list.filter(k => !base.has(k))];
+  let i = 0, done = 0, baseDone = 0, failed = 0, roughReady;
+  const rough = new Promise(r => { roughReady = r; });
+  const sharp = Promise.all(Array.from({ length: 16 }, async () => {
+    while (i < queue.length) {
+      const k = queue[i++];
+      if (!tiles.has(k)) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.src = tileURL(...k.split('/').map(Number));
+        try { await img.decode(); tiles.set(k, img); } catch { failed++; }
+      }
+      if (base.has(k) && ++baseDone === base.size) roughReady({ failed, tiles: base.size });
+      onProgress(++done / queue.length, Math.min(1, baseDone / base.size));
+    }
+  })).then(() => ({ failed, tiles: queue.length }));
+  return { rough, sharp };
 }
 
 // ---------- drawing ----------
-function drawMap(view) {
+function drawMap(view, z) {
   const [cx, cy, w] = view, s = W / w;
   ctx.fillStyle = '#071018';
   ctx.fillRect(0, 0, W, H);
-  const list = tilesFor(view), z = list[0]?.[0] ?? 2;
-  for (const [tz, x, y] of list) {
+  for (const [tz, x, y] of tilesFor(view, z)) {
     const n = 2 ** tz, px = (x / n - cx) * s + W / 2, py = (y / n - cy) * s + H / 2, size = s / n;
-    const img = tiles.get(key(tz, x, y));
-    if (img) { ctx.drawImage(img, px, py, size + .7, size + .7); continue; }
-    const up = tiles.get(key(tz - 2, x >> 2, y >> 2));
-    if (up) ctx.drawImage(up, (((x % 4) + 4) % 4) * 64, (y % 4) * 64, 64, 64, px, py, size + .7, size + .7);
+    // use the sharpest loaded tile that covers this square
+    for (let up = 0; up <= tz - 2; up++) {
+      const img = tiles.get(key(tz - up, x >> up, y >> up));
+      if (!img) continue;
+      const part = img.width / 2 ** up, m = 2 ** up;
+      ctx.drawImage(img, (((x % m) + m) % m) * part, (y % m) * part, part, part, px, py, size + .7, size + .7);
+      break;
+    }
   }
   ctx.fillStyle = z <= 8 ? 'rgba(12,6,0,.18)' : 'rgba(2,8,6,.28)';
   ctx.fillRect(0, 0, W, H);
@@ -296,7 +330,7 @@ const fmt = n => Math.round(n).toLocaleString('en-US');
 export function draw(frame) {
   const time = frame / FPS * (opts.speed || 1), view = camera(time), [cx, cy, w] = view, s = W / w;
   const screen = p => [(p[0] - cx) * s + W / 2, (p[1] - cy) * s + H / 2];
-  drawMap(view);
+  drawMap(view, levelAt(time, view));
 
   let done = 0, current = null, lastStarted = null;
   for (const t of trips) {
