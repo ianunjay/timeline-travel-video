@@ -4,6 +4,8 @@ Turn your Google Maps Timeline into a vertical travel video for Reels, Shorts an
 
 **Use it here: https://ianunjay.github.io/timeline-travel-video/**
 
+**Product Hunt:** [Timeline Travel Video Maker](https://www.producthunt.com/products/timeline-travel-video-maker?launch=timeline-travel-video-maker), launching 30 December 2026
+
 It runs in your browser. Your Timeline file is read on your device and is never uploaded.
 
 <p align="center">
