@@ -181,3 +181,13 @@ $('export').onclick = () => run(async () => {
     status('Your video is ready.');
   } finally { lock?.release(); }
 });
+
+// Star count beside "Star on GitHub". Stays hidden if GitHub can't be reached or rate-limits the visitor.
+fetch('https://api.github.com/repos/ianunjay/timeline-travel-video')
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(({ stargazers_count: n }) => {
+    const el = document.getElementById('stars');
+    el.textContent = n.toLocaleString('en');
+    el.hidden = false;
+  })
+  .catch(() => {});

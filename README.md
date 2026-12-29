@@ -12,6 +12,14 @@ It runs in your browser. Your Timeline file is read on your device and is never 
 
 <p align="center"><em>The sample video, made from an invented trip.</em></p>
 
+## Made by Anunjay Web
+
+<img src="assets/anunjay-web.jpg" width="72" alt="Anunjay Web">
+
+- Follow on Instagram: [@anunjay.web](https://www.instagram.com/anunjay.web)
+- Check out more websites at [web.anunjay.com](https://web.anunjay.com/)
+- Like this project? **Star it on GitHub** with the ⭐ button at the top of this page.
+
 ## Screenshots
 
 | Computer | Phone |
@@ -47,6 +55,7 @@ Menu names vary between versions. See [Google's Timeline help](https://support.g
 
 - No uploads, accounts, cookies or analytics.
 - Map pictures are downloaded from EOX, which sees your IP address and which map areas are requested.
+- The star count on the page is fetched from GitHub's API.
 - The host (GitHub Pages) may log visits, including IP addresses.
 - **Check your video before posting it.** It can show where you live, work or stay. Never send your Timeline file to anyone.
 
