@@ -7,7 +7,7 @@
 <meta name="description" content="Turn your Google Maps Timeline export into a vertical travel video, in your browser.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230e1110'/><path d='M7 24C9 12 18 22 25 8' fill='none' stroke='%23f2a93b' stroke-width='3' stroke-linecap='round'/><circle cx='25' cy='8' r='3.5' fill='%23fff'/></svg>">
-<link rel="stylesheet" href="src/style.css?v=4">
+<link rel="stylesheet" href="src/style.css?v=8">
 </head>
 <body>
 <header class="bar">
@@ -143,20 +143,26 @@
   </footer>
 </div>
 
-<dialog id="thanks" class="pop" aria-labelledby="thanks-title">
-  <div class="maker">
-    <img src="assets/anunjay-web.jpg" alt="" width="64" height="64">
-    <div class="who">
-      <span class="kicker">Made by</span>
-      <strong>Anunjay Web</strong>
-    </div>
+<dialog id="thanks" class="pop" aria-labelledby="thanks-title" tabindex="-1" autofocus>
+  <div class="hero">
+    <svg viewBox="0 0 360 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 70C50 70 60 22 120 30S190 82 250 62 300 16 372 24"/><circle cx="56" cy="47" r="4"/><circle cx="304" cy="32" r="4"/></svg>
+    <form method="dialog"><button class="x" aria-label="Close">✕</button></form>
   </div>
-  <h2 id="thanks-title">I custom made this tool for you</h2>
-  <p>If you like it, please follow me and star it on GitHub.</p>
-  <a class="follow" href="https://www.instagram.com/anunjay.web" target="_blank" rel="noopener">Follow @anunjay.web</a>
-  <a class="ghost" href="https://github.com/ianunjay/timeline-travel-video" target="_blank" rel="noopener">⭐ Star on GitHub</a>
-  <button id="thanks-go" type="button" class="primary" disabled></button>
-  <form method="dialog"><button class="link">Close</button></form>
+  <div class="body">
+    <img class="face" src="assets/anunjay-web.jpg" alt="" width="84" height="84">
+    <p class="by">Custom made by <b>Anunjay Web</b></p>
+    <h2 id="thanks-title">Follow me while your video <em>gets ready</em></h2>
+    <a class="insta" href="https://www.instagram.com/anunjay.web" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Follow @anunjay.web</a>
+    <div class="tag">
+      <p>Tag me when you post. I'll share the best ones.</p>
+      <button id="caption-copy" type="button" class="caption">
+        <span id="caption">My year in travel 🌍 Made with a free tool by @anunjay.web</span>
+        <span id="caption-label">Copy caption</span>
+      </button>
+    </div>
+    <button id="thanks-go" type="button" class="go" disabled></button>
+    <a class="gh" href="https://github.com/ianunjay/timeline-travel-video" target="_blank" rel="noopener">Star on GitHub ☆</a>
+  </div>
 </dialog>
 <dialog id="inapp" class="pop" aria-labelledby="inapp-title">
   <h2 id="inapp-title">Opened this in Instagram's browser?</h2>
@@ -178,6 +184,6 @@
 </script>
 
 <script src="src/parse.js"></script>
-<script type="module" src="src/app.js?v=3"></script>
+<script type="module" src="src/app.js?v=7"></script>
 </body>
 </html>
