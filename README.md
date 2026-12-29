@@ -53,7 +53,8 @@ Menu names vary between versions. See [Google's Timeline help](https://support.g
 
 ## Privacy
 
-- No uploads, accounts, cookies or analytics.
+- No uploads, accounts or cookies.
+- Visits and button taps are counted with [GoatCounter](https://www.goatcounter.com), which uses no cookies. Nothing from your Timeline file is sent.
 - Map pictures are downloaded from EOX, which sees your IP address and which map areas are requested.
 - The star count on the page is fetched from GitHub's API.
 - The host (GitHub Pages) may log visits, including IP addresses.

@@ -179,6 +179,7 @@ $('export').onclick = () => run(async () => {
     $('done').hidden = false;
     show(frames - 1);
     status('Your video is ready.');
+    track('video-created');
   } finally { lock?.release(); }
 });
 

@@ -5,14 +5,38 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Timeline Travel Video: your Google Maps Timeline as a video</title>
 <meta name="description" content="Turn your Google Maps Timeline export into a vertical travel video, in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ianunjay.github.io/timeline-travel-video/">
+<meta property="og:title" content="Where did you go this year? Make your travel video">
+<meta property="og:description" content="Turn your Google Maps Timeline into a travel video. Free, in your browser. Your file is never uploaded.">
+<meta property="og:image" content="https://ianunjay.github.io/timeline-travel-video/assets/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230e1110'/><path d='M7 24C9 12 18 22 25 8' fill='none' stroke='%23f2a93b' stroke-width='3' stroke-linecap='round'/><circle cx='25' cy='8' r='3.5' fill='%23fff'/></svg>">
 <link rel="stylesheet" href="src/style.css?v=8">
+<script>
+  // Cookie-free visit and tap counts. GoatCounter site code; empty means off.
+  const GOATCOUNTER = 'anunjayweb';
+  const track = name => window.goatcounter?.count?.({ path: name, title: name, event: true });
+  if (GOATCOUNTER) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
+    document.head.append(s);
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-track]');
+    if (el) track(el.dataset.track);
+  });
+</script>
 </head>
 <body>
 <header class="bar">
   <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 24C9 12 18 22 25 8"/><circle cx="25" cy="8" r="3.5"/></svg>Timeline Travel Video</span>
-  <nav><a href="#get">Get your file</a><a href="#privacy">Privacy</a><a class="star" href="https://github.com/ianunjay/timeline-travel-video" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Star<span class="long"> on GitHub</span></span><span id="stars" hidden></span></a></nav>
+  <nav><a href="#get">Get your file</a><a href="#privacy">Privacy</a><a class="star" data-track="star-top" href="https://github.com/ianunjay/timeline-travel-video" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Star<span class="long"> on GitHub</span></span><span id="stars" hidden></span></a></nav>
 </header>
 
 <main class="studio">
@@ -67,7 +91,7 @@
     <p id="status" role="status"></p>
     <div id="done" class="done" hidden>
       <a id="save" class="primary">Download video</a>
-      <button id="share" type="button" class="ghost" hidden>Share or save to Photos</button>
+      <button id="share" data-track="video-shared" type="button" class="ghost" hidden>Share or save to Photos</button>
     </div>
 
     <aside class="maker" aria-label="Who made this">
@@ -77,7 +101,7 @@
         <strong>Anunjay Web</strong>
         <a href="https://web.anunjay.com/" target="_blank" rel="noopener">Check out more websites at web.anunjay.com</a>
       </div>
-      <a class="follow" href="https://www.instagram.com/anunjay.web" target="_blank" rel="noopener" aria-label="Follow @anunjay.web on Instagram"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Follow</a>
+      <a class="follow" data-track="follow-page" href="https://www.instagram.com/anunjay.web" target="_blank" rel="noopener" aria-label="Follow @anunjay.web on Instagram"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Follow</a>
     </aside>
   </section>
 </main>
@@ -119,8 +143,9 @@
   <section id="privacy">
     <h2>Privacy</h2>
     <ul>
-      <li>Your Timeline file stays in this browser tab. No uploads, accounts, cookies or analytics.</li>
+      <li>Your Timeline file stays in this browser tab. No uploads, accounts or cookies.</li>
       <li>Map pictures are downloaded from EOX. EOX sees your IP address and which map areas are requested, which shows roughly where you have been.</li>
+      <li>Visits and button taps are counted with <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, which uses no cookies. Nothing from your Timeline file is sent.</li>
       <li>The star count at the top is fetched from GitHub. Nothing about your file is sent.</li>
       <li>The site's host, GitHub Pages, may log visits, including IP addresses.</li>
       <li><b>Check your video before posting it.</b> It can show where you live, work or stay. Never send your Timeline file to anyone.</li>
@@ -152,16 +177,16 @@
     <img class="face" src="assets/anunjay-web.jpg" alt="" width="84" height="84">
     <p class="by">Custom made by <b>Anunjay Web</b></p>
     <h2 id="thanks-title">Follow me while your video <em>gets ready</em></h2>
-    <a class="insta" href="https://www.instagram.com/anunjay.web" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Follow @anunjay.web</a>
+    <a class="insta" data-track="follow-popup" href="https://www.instagram.com/anunjay.web" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Follow @anunjay.web</a>
     <div class="tag">
       <p>Tag me when you post. I'll share the best ones.</p>
-      <button id="caption-copy" type="button" class="caption">
+      <button id="caption-copy" data-track="caption-copied" type="button" class="caption">
         <span id="caption">My year in travel 🌍 Made with a free tool by @anunjay.web</span>
         <span id="caption-label">Copy caption</span>
       </button>
     </div>
-    <button id="thanks-go" type="button" class="go" disabled></button>
-    <a class="gh" href="https://github.com/ianunjay/timeline-travel-video" target="_blank" rel="noopener">Star on GitHub ☆</a>
+    <button id="thanks-go" data-track="video-downloaded" type="button" class="go" disabled></button>
+    <a class="gh" data-track="star-popup" href="https://github.com/ianunjay/timeline-travel-video" target="_blank" rel="noopener">Star on GitHub ☆</a>
   </div>
 </dialog>
 <dialog id="inapp" class="pop" aria-labelledby="inapp-title">
@@ -184,6 +209,6 @@
 </script>
 
 <script src="src/parse.js"></script>
-<script type="module" src="src/app.js?v=7"></script>
+<script type="module" src="src/app.js?v=8"></script>
 </body>
 </html>
