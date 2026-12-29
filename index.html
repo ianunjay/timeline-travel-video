@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230e1110'/><path d='M7 24C9 12 18 22 25 8' fill='none' stroke='%23f2a93b' stroke-width='3' stroke-linecap='round'/><circle cx='25' cy='8' r='3.5' fill='%23fff'/></svg>">
-<link rel="stylesheet" href="src/style.css?v=8">
+<link rel="stylesheet" href="src/style.css?v=10">
 <script>
   // Cookie-free visit and tap counts. GoatCounter site code; empty means off.
   const GOATCOUNTER = 'anunjayweb';
@@ -43,6 +43,18 @@
   <section class="intro">
     <h1>Where did you go <em>this year?</em></h1>
     <p>Turn your Google Maps Timeline into a vertical video of every journey, ready for Reels, Shorts and Stories. It is made on your device. Your file is never uploaded.</p>
+    <a class="ph" data-track="producthunt" href="https://www.producthunt.com/products/timeline-travel-video-maker?launch=timeline-travel-video-maker" target="_blank" rel="noopener">
+      <svg class="ph-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.604 8.4h-3.405V12h3.405c.995 0 1.801-.806 1.801-1.801 0-.993-.805-1.799-1.801-1.799zM12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm1.604 14.4h-3.405V18H7.801V6h5.804c2.319 0 4.2 1.88 4.2 4.199 0 2.321-1.881 4.201-4.201 4.201z"/></svg>
+      <span><small id="ph-small">Launching 30 Dec, 1:31 PM IST</small><strong id="ph-big">Follow us on Product Hunt</strong></span>
+      <i aria-hidden="true">↗</i>
+    </a>
+    <script>
+      // Nobody can upvote before the launch, so the wording changes at launch time.
+      if (Date.now() >= Date.parse('2026-12-30T13:31:00+05:30')) {
+        document.getElementById('ph-small').textContent = 'We are live on';
+        document.getElementById('ph-big').textContent = 'Product Hunt';
+      }
+    </script>
   </section>
 
   <section class="stage" aria-label="Video preview">
