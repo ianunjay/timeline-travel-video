@@ -92,6 +92,16 @@ li { margin-bottom: 8px; }
 .note, footer { font-size: 13px; color: var(--muted); }
 footer { padding-top: 24px; }
 
+.pop { width: min(360px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: var(--ink); color: var(--text); }
+.pop::backdrop { background: #000a; }
+.pop h2 { margin-bottom: 12px; }
+.pop p { margin: 0 0 12px; font-size: 15px; }
+.pop button { overflow-wrap: anywhere; }
+.pop .maker { margin: 0 0 16px; }
+.pop .follow, .pop .ghost { width: 100%; margin-top: 12px; }
+.pop .ghost { padding: 10px; }
+.pop form { text-align: center; margin-top: 12px; font-size: 14px; }
+
 @media (max-width: 820px) {
   .studio { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "stage" "controls"; padding-block: 28px; }
   .stage { position: static; width: min(100%, 300px); margin: 0 auto 28px; }

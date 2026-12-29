@@ -7,7 +7,7 @@
 <meta name="description" content="Turn your Google Maps Timeline export into a vertical travel video, in your browser.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230e1110'/><path d='M7 24C9 12 18 22 25 8' fill='none' stroke='%23f2a93b' stroke-width='3' stroke-linecap='round'/><circle cx='25' cy='8' r='3.5' fill='%23fff'/></svg>">
-<link rel="stylesheet" href="src/style.css?v=2">
+<link rel="stylesheet" href="src/style.css?v=4">
 </head>
 <body>
 <header class="bar">
@@ -143,7 +143,41 @@
   </footer>
 </div>
 
+<dialog id="thanks" class="pop" aria-labelledby="thanks-title">
+  <div class="maker">
+    <img src="assets/anunjay-web.jpg" alt="" width="64" height="64">
+    <div class="who">
+      <span class="kicker">Made by</span>
+      <strong>Anunjay Web</strong>
+    </div>
+  </div>
+  <h2 id="thanks-title">I custom made this tool for you</h2>
+  <p>If you like it, please follow me and star it on GitHub.</p>
+  <a class="follow" href="https://www.instagram.com/anunjay.web" target="_blank" rel="noopener">Follow @anunjay.web</a>
+  <a class="ghost" href="https://github.com/ianunjay/timeline-travel-video" target="_blank" rel="noopener">⭐ Star on GitHub</a>
+  <button id="thanks-go" type="button" class="primary" disabled></button>
+  <form method="dialog"><button class="link">Close</button></form>
+</dialog>
+<dialog id="inapp" class="pop" aria-labelledby="inapp-title">
+  <h2 id="inapp-title">Opened this in Instagram's browser?</h2>
+  <p><b>Your video may not download there.</b></p>
+  <p>Tap <b>⋯</b> (or <b>⋮</b>) at the top, then <b>Open in external browser</b>. Or copy the link and paste it in Chrome or Safari.</p>
+  <button id="inapp-copy" type="button" class="primary">Copy link</button>
+  <button id="inapp-close" type="button" class="ghost">I'm in Chrome, continue</button>
+</dialog>
+<script>
+  // In-app browsers often block downloads, so warn before anyone makes a video.
+  if (/Instagram|Barcelona|FBAN|FBAV|FB_IAB|Snapchat|LinkedInApp|Line\//.test(navigator.userAgent)) {
+    const box = document.getElementById('inapp'), copy = document.getElementById('inapp-copy');
+    document.getElementById('inapp-close').onclick = () => box.close();
+    copy.onclick = () => navigator.clipboard.writeText(location.href)
+      .then(() => { copy.textContent = 'Link copied'; })
+      .catch(() => { copy.textContent = location.href; });
+    box.showModal();
+  }
+</script>
+
 <script src="src/parse.js"></script>
-<script type="module" src="src/app.js?v=2"></script>
+<script type="module" src="src/app.js?v=3"></script>
 </body>
 </html>

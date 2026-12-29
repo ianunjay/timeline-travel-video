@@ -182,6 +182,34 @@ $('export').onclick = () => run(async () => {
   } finally { lock?.release(); }
 });
 
+// Download waits 5 seconds behind a "made by" popup. The download itself starts
+// from a tap, because browsers can block one that a timer starts.
+{
+  const save = $('save'), box = $('thanks'), go = $('thanks-go');
+  let timer, pass = false;
+  save.onclick = e => {
+    if (pass) return;
+    e.preventDefault();
+    let left = 5;
+    const tick = () => {
+      go.disabled = left > 0;
+      go.textContent = left > 0 ? `Download in ${left} s` : 'Download video';
+      if (left-- <= 0) clearInterval(timer);
+    };
+    clearInterval(timer);
+    tick();
+    timer = setInterval(tick, 1000);
+    box.showModal();
+  };
+  box.onclose = () => clearInterval(timer);
+  go.onclick = () => {
+    pass = true;
+    save.click();
+    pass = false;
+    box.close();
+  };
+}
+
 // Star count beside "Star on GitHub". Stays hidden if GitHub can't be reached or rate-limits the visitor.
 fetch('https://api.github.com/repos/ianunjay/timeline-travel-video')
   .then(r => r.ok ? r.json() : Promise.reject())
