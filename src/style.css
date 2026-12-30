@@ -48,6 +48,12 @@ button, input { font: inherit; color: inherit; }
 .drop:focus-within { outline: 2px solid var(--accent); }
 .alt { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
 .link { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; color: var(--text); }
+.ai { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+.ai summary { cursor: pointer; font: 600 16px var(--serif); }
+.ai ol { margin-top: 12px; }
+.ai pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 130px; overflow: auto; margin: 12px 0 0; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font: 12px/1.5 ui-monospace, Menlo, monospace; }
+.ai textarea { display: block; width: 100%; margin-top: 6px; resize: vertical; padding: 11px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: 16px/1.4 ui-monospace, Menlo, monospace; }
+.ai .note { margin: 12px 0 0; }
 fieldset { border: 0; padding: 0; margin: 22px 0 0; }
 legend, .field, .row label { font-size: 13px; color: var(--muted); }
 legend { padding: 0; margin-bottom: 8px; }

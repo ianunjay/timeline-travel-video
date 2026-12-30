@@ -34,6 +34,21 @@ async function load(text, name) {
 }
 $('file').onchange = e => { const f = e.target.files[0]; if (f) load(() => f.text(), f.name); };
 $('sample').onclick = () => load(async () => (await fetch('assets/sample.json')).text(), 'Sample trip (made up)');
+
+// ---------- trips described to an AI ----------
+$('ai-copy').onclick = () => navigator.clipboard.writeText($('ai-prompt').textContent)
+  .then(() => { $('ai-copy').textContent = 'Copied'; })
+  .catch(() => { $('ai-copy').textContent = 'Press and hold the text to copy'; });
+$('ai-link').onclick = () => { $('ai').open = true; };
+$('paste-go').onclick = () => {
+  const answer = $('paste').value;
+  if (!answer.trim()) return status("Paste the AI's answer first.");
+  // people paste the whole reply, so keep only the code block, or from the first bracket to the last
+  const code = answer.match(/```(?:json)?\s*([\s\S]*?)```/)?.[1] ?? answer;
+  $('ai').open = false;
+  load(() => code.match(/[[{][\s\S]*[\]}]/)?.[0] ?? code, 'Trips you described');
+};
+
 for (const type of ['dragover', 'dragleave', 'drop']) $('drop').addEventListener(type, e => {
   e.preventDefault();
   $('drop').classList.toggle('over', type === 'dragover');

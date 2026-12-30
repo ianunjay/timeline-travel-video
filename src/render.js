@@ -387,7 +387,8 @@ export function draw(frame) {
   const ended = time >= total.bodyEnd;
   const t = lastStarted || trips[0];
   text(`${fmt(ended ? total.km : done)} km`, W / 2, 300, 118, 800);
-  const month = new Date(t.t0).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+  // trips typed into an AI may not have a real month, so show only the year
+  const month = t.noMonth ? t.day.slice(0, 4) : new Date(t.t0).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
   text(!ended && t.city && t.mode !== 'air' ? `${t.city} · ${month}` : month, W / 2, 372, 44, 700);
   if (ended) {
     const flights = trips.filter(x => x.mode === 'air').length, n = (v, one, many = one + 's') => `${v} ${v === 1 ? one : many}`;

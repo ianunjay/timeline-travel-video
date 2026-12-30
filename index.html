@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230e1110'/><path d='M7 24C9 12 18 22 25 8' fill='none' stroke='%23f2a93b' stroke-width='3' stroke-linecap='round'/><circle cx='25' cy='8' r='3.5' fill='%23fff'/></svg>">
-<link rel="stylesheet" href="src/style.css?v=10">
+<link rel="stylesheet" href="src/style.css?v=11">
 <script>
   // Cookie-free visit and tap counts. GoatCounter site code; empty means off.
   const GOATCOUNTER = 'anunjayweb';
@@ -79,6 +79,43 @@
     </label>
     <p class="alt">No file yet? <button id="sample" type="button" class="link">Try the sample trip</button> or <a href="#get">see how to export it</a>.</p>
 
+    <details id="ai" class="ai">
+      <summary>Timeline was off? Tell an AI where you went</summary>
+      <ol>
+        <li>Copy this prompt into ChatGPT, Claude, Gemini or any AI chat.</li>
+        <li>Tell it where you started and where you went. Type or speak, in any language. Months are optional.</li>
+        <li>Paste its answer below, or choose the file it gives you above.</li>
+      </ol>
+      <pre id="ai-prompt">I want a video of my travels. You will turn what I tell you into a JSON file for Timeline Travel Video.
+
+First, ask me these three questions in one short message, then wait (skip any I have already answered):
+1. Where is home, or where did you start from?
+2. Which cities or places did you go to?
+3. Optional: do you remember when or how you went? It is fine to skip this.
+I may type or speak in any language. Reply in my language.
+
+Once you know where I started and where I went, give me the JSON straight away. Never ask about months, dates, years or how I travelled, and do not ask me to confirm anything.
+
+Use exactly this format, with one entry for each journey from one place to the next:
+
+{"semanticSegments":[
+{"startTime":"2026-01-10T06:00:00","endTime":"2026-01-10T22:00:00","noMonth":true,"activity":{"start":{"latLng":"12.9716, 77.5946"},"end":{"latLng":"15.4909, 73.8278"},"topCandidate":{"type":"FLYING"}}}
+]}
+
+Rules:
+- Keep the order I told you. Each trip starts at home and ends back at home, unless I say otherwise. Every stop on the way is its own journey.
+- latLng is "latitude, longitude" of the place, in decimal degrees.
+- type is FLYING for a flight, and IN_PASSENGER_VEHICLE for everything else (car, bike, bus, train, boat). If I did not say how, use FLYING over 800 km.
+- The dates only set the order, so choose them yourself: a different date for every journey, each later than the one before, in 2026 unless I gave a year. Keep 06:00:00 and 22:00:00.
+- If I told you the month of a journey, use a date in that month and remove "noMonth". Otherwise keep "noMonth":true.
+- Do not add places I did not mention.
+- Give me a file named my-trips.json if you can, otherwise one code block.</pre>
+      <button id="ai-copy" data-track="ai-prompt-copied" type="button" class="ghost">Copy prompt</button>
+      <label class="field">The AI's answer<textarea id="paste" rows="4" spellcheck="false" placeholder='{"semanticSegments": …'></textarea></label>
+      <button id="paste-go" data-track="ai-trips-pasted" type="button" class="primary">Show my trips</button>
+      <p class="note">What you tell the AI goes to that AI service. Road and train journeys are drawn as straight lines.</p>
+    </details>
+
     <div id="options" hidden>
       <fieldset><legend>Year</legend><div id="years" class="chips"></div></fieldset>
       <div id="custom" class="row" hidden>
@@ -139,7 +176,7 @@
         </ol>
       </div>
     </div>
-    <p class="note">Menu names vary between versions. See <a href="https://support.google.com/maps/answer/6258979" target="_blank" rel="noopener">Google's Timeline help</a>. If Timeline is off, there is nothing to export.</p>
+    <p class="note">Menu names vary between versions. See <a href="https://support.google.com/maps/answer/6258979" target="_blank" rel="noopener">Google's Timeline help</a>. If Timeline was off, there is nothing to export: <a id="ai-link" href="#ai">tell an AI where you went</a> instead.</p>
   </section>
 
   <section>
@@ -221,6 +258,6 @@
 </script>
 
 <script src="src/parse.js"></script>
-<script type="module" src="src/app.js?v=8"></script>
+<script type="module" src="src/app.js?v=9"></script>
 </body>
 </html>

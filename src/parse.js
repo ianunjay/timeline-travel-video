@@ -24,7 +24,7 @@
       if (!a) continue;
       const pt = v => ll(typeof v === 'string' ? v : v.latLng);
       const type = (a.topCandidate?.type || '').toLowerCase();
-      moves.push({ t0, t1, day: s.startTime.slice(0, 10), type, from: pt(a.start), to: pt(a.end) });
+      moves.push({ t0, t1, day: s.startTime.slice(0, 10), type, from: pt(a.start), to: pt(a.end), noMonth: s.noMonth });
     }
     track.sort((x, y) => x[0] - y[0]);
     moves.sort((x, y) => x.t0 - y.t0);
@@ -55,7 +55,7 @@
       const last = out[out.length - 1];
       if (last && last.mode === mode && mode === 'ground' && m.t0 - last.t1 < 45 * 6e4) {
         last.path.push(...path); last.t1 = m.t1;
-      } else out.push({ mode, path, t0: m.t0, t1: m.t1, day: m.day });
+      } else out.push({ mode, path, t0: m.t0, t1: m.t1, day: m.day, noMonth: m.noMonth });
     }
     for (const t of out) t.km = t.path.reduce((s, p, i) => i ? s + km(t.path[i - 1], p) : 0, 0);
     return out.filter(t => t.km >= 5);
